@@ -84,13 +84,14 @@ export interface DosenProfile {
   id: string;
   id_sdm: string; // Internal ID for fetching portfolio items (research, teaching, etc.)
   nama_dosen: string;
-  nidn: string;
-  nip: string;
+  nidn?: string;
+  nip?: string;
   jenis_kelamin: string;
   jabatan_akademik: string;
   pendidikan_tertinggi: string;
   status_ikatan_kerja: string;
-  status_keaktifan: string;
+  status_keaktifan?: string; // Some endpoints return this
+  status_aktivitas?: string; // Some endpoints return this instead
   nama_pt: string;
   nama_prodi: string;
 }
