@@ -200,15 +200,27 @@ export interface PTMahasiswaStats {
 
 /** Program studi detail from /prodi/detail/{id} */
 export interface ProdiDetail {
-  id: string;
-  kode: string;
-  nama: string;
-  jenjang: string;
+  id_sms: string; // ID Prodi
+  id_sp: string; // ID PT
+  kode_prodi: string;
+  nama_prodi: string;
+  jenj_didik: string;
   akreditasi: string;
   status: string;
-  tanggal_berdiri: string;
+  tgl_berdiri: string;
   nama_pt: string;
   kode_pt: string;
+  kel_bidang: string;
+  alamat: string;
+  no_tel: string;
+  no_fax: string;
+  website: string;
+  email: string;
+  provinsi: string;
+  kab_kota: string;
+  kecamatan: string;
+  lintang: number;
+  bujur: number;
 }
 
 export interface ProdiDesc {
@@ -228,6 +240,32 @@ export interface StatBookItem {
 /** Count responses */
 export interface CountResponse {
   jumlah: number;
+}
+
+
+export interface ProdiCostRange {
+  id_sms: string;
+  nama_prodi: string;
+  range_biaya_kuliah: string;
+}
+
+export interface ProdiHomebaseDosen {
+  id_sdm: string;
+  nama_dosen: string;
+  semester: string; // e.g., "2025/2026 Genap"
+  pendidikan: string;
+  nidn: string;
+  nuptk: string;
+  status_aktif: string;
+  status_pegawai: string;
+  ikatan_kerja: string;
+}
+
+export interface ProdiStudentLecturerStat {
+  jumlah_mahasiswa: number;
+  jumlah_dosen: number;
+  jumlah_dosen_ajar: number;
+  semester: string; // e.g., "2025/2026 Genap"
 }
 
 /** Search type enum */
