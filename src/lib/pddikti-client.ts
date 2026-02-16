@@ -3,7 +3,7 @@ const ORIGIN = "https://pddikti.kemdiktisaintek.go.id";
 const REFERER = "https://pddikti.kemdiktisaintek.go.id/";
 
 /** Build the required headers for PDDikti API requests. */
-async function buildHeaders(): Promise<Record<string, string>> {
+export async function buildHeaders(): Promise<Record<string, string>> {
   // Fetch the public IP dynamically
   let publicIp = "127.0.0.1";
   try {

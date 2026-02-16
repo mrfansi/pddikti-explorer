@@ -268,5 +268,41 @@ export interface ProdiStudentLecturerStat {
   semester: string; // e.g., "2025/2026 Genap"
 }
 
+
+export interface PTCostRange {
+  id_sp: string;
+  nama_pt: string;
+  range_biaya_kuliah: string;
+}
+
+export interface PTProdiStat {
+  id_sms: string;
+  kode_prodi: string;
+  nama_prodi: string;
+  akreditasi: string;
+  jenjang_prodi: string;
+  status_prodi: string;
+  jumlah_dosen_nidn: number;
+  jumlah_dosen_nidk: number;
+  jumlah_dosen: number;
+  jumlah_dosen_ajar: number;
+  jumlah_mahasiswa: number;
+  rasio: string;
+  indikator_kelengkapan_data: number;
+}
+
+export interface PTMahasiswaSummary {
+  id_sp: string;
+  kode_pt: string;
+  mean_jumlah_lulus: number;
+  mean_jumlah_baru: number;
+}
+
+export interface PTWaktuStudi {
+  id_sp: string;
+  jenjang: string;
+  mean_masa_studi: number;
+}
+
 /** Search type enum */
 export type SearchType = "all" | "mhs" | "dosen" | "pt" | "prodi";

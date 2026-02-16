@@ -158,7 +158,7 @@ export default async function ProdiDetailPage({ params }: Props) {
         <div className="shrink-0">
           <div className="h-24 w-24 md:h-32 md:w-32 rounded-xl border bg-white p-2 shadow-sm flex items-center justify-center overflow-hidden relative">
             <Image
-              src={`https://api-pddikti.kemdiktisaintek.go.id/pt/logo/${detail.id_sp}`}
+              src={`/api/image/pt/${detail.id_sp}`}
               alt={`${detail.nama_pt} Logo`}
               fill
               className="object-contain p-2"
@@ -413,7 +413,7 @@ export default async function ProdiDetailPage({ params }: Props) {
                               {item.value}
                             </a>
                           ) : (
-                            <p className="text-sm font-medium break-words text-foreground/90">
+                            <p className="text-sm font-medium wrap-break-word text-foreground/90">
                               {item.value}
                             </p>
                           )

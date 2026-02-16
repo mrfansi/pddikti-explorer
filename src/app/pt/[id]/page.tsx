@@ -1,8 +1,15 @@
 import { pddiktiFetch } from "@/lib/pddikti-client";
-import type { PTDetail } from "@/types/pddikti";
+import type {
+  PTDetail,
+  PTCostRange,
+  PTProdiStat,
+  PTMahasiswaSummary,
+  PTWaktuStudi,
+} from "@/types/pddikti";
 import { PTDetailClient } from "./client";
 import type { Metadata } from "next";
 import { Building2 } from "lucide-react";
+import Link from "next/link";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -21,12 +28,8 @@ export default async function PTDetailPage({ params }: Props) {
 
   let detail: PTDetail;
   try {
-    console.log("[PT DEBUG] params.id:", id);
-    console.log("[PT DEBUG] endpoint:", `/pt/detail/${id}`);
     detail = await pddiktiFetch<PTDetail>(`/pt/detail/${id}`);
-    console.log("[PT DEBUG] SUCCESS:", detail.nama_pt);
-  } catch (err) {
-    console.error("[PT DEBUG] ERROR:", err);
+  } catch {
     return (
       <div className="text-center py-20 text-muted-foreground">
         <Building2 className="h-16 w-16 mx-auto mb-4 opacity-30" />
@@ -36,36 +39,40 @@ export default async function PTDetailPage({ params }: Props) {
         <p className="mt-1">
           Perguruan tinggi dengan ID tersebut tidak ditemukan.
         </p>
+        <Link
+          href="/"
+          className="mt-6 inline-block text-primary hover:underline"
+        >
+          Kembali ke Beranda
+        </Link>
       </div>
     );
   }
 
   // Fetch additional data in parallel
-  const [dosenRes, mhsRes, prodiRes, rasioRes] = await Promise.all([
-    pddiktiFetch<{ jumlah_dosen: number }>(`/pt/jumlah-dosen/${id}`).catch(
-      () => ({
-        jumlah_dosen: 0,
-      }),
-    ),
-    pddiktiFetch<{ jumlah_mahasiswa: number }>(
-      `/pt/jumlah-mahasiswa/${id}`,
-    ).catch(() => ({ jumlah_mahasiswa: 0 })),
-    pddiktiFetch<{ jumlah_prodi: number }>(`/pt/jumlah-prodi/${id}`).catch(
-      () => ({
-        jumlah_prodi: 0,
-      }),
-    ),
-    pddiktiFetch<{ rasio: string }>(`/pt/rasio/${id}`).catch(() => ({
-      rasio: "—",
-    })),
-  ]);
+  // Default to semester 20251 as based on current date (Feb 2026), 20251 (Ganjil 2025/2026) is the latest completed/ongoing.
+  const semester = "20251";
+
+  const [costRange, prodiStats, mahasiswaSummary, waktuStudi, rasioRes] =
+    await Promise.all([
+      pddiktiFetch<PTCostRange>(`/pt/cost-range/${id}`).catch(() => null),
+      pddiktiFetch<PTProdiStat[]>(`/pt/prodi/${id}/${semester}`).catch(
+        () => [],
+      ),
+      pddiktiFetch<PTMahasiswaSummary>(`/pt/mahasiswa/${id}`).catch(() => null),
+      pddiktiFetch<PTWaktuStudi[]>(`/pt/waktu-studi/${id}`).catch(() => []),
+      pddiktiFetch<{ rasio: string }>(`/pt/rasio/${id}`).catch(() => ({
+        rasio: "—",
+      })),
+    ]);
 
   return (
     <PTDetailClient
       detail={detail}
-      jumlahDosen={dosenRes.jumlah_dosen}
-      jumlahMahasiswa={mhsRes.jumlah_mahasiswa}
-      jumlahProdi={prodiRes.jumlah_prodi}
+      costRange={costRange}
+      prodiStats={prodiStats}
+      mahasiswaSummary={mahasiswaSummary}
+      waktuStudi={waktuStudi}
       rasio={
         typeof rasioRes === "object" && "rasio" in rasioRes
           ? rasioRes.rasio
